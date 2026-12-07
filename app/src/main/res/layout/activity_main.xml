@@ -26,7 +26,7 @@
             android:id="@+id/conversationText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Mic dabao aur bolo...\n\nExample commands:\n\"call Rahul\"\n\"message Priya saying I am coming\"\n\"open WhatsApp\"\n\"what is the capital of India\""
+            android:text="Mic dabao aur bolo...\n\nExample commands:\ncall Rahul\nmessage Priya saying I am coming\nopen WhatsApp\nwhat is the capital of India"
             android:textColor="@color/white"
             android:textSize="16sp"/>
     </ScrollView>
