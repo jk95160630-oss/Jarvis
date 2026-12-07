@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.speech.RecognizerIntent
 import android.speech.tts.TextToSpeech
 import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
@@ -16,6 +17,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     private lateinit var tts: TextToSpeech
     private lateinit var conversationText: TextView
+    private lateinit var commandInput: EditText
 
     private val requiredPermissions = arrayOf(
         Manifest.permission.RECORD_AUDIO,
@@ -24,13 +26,14 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         Manifest.permission.READ_CONTACTS
     )
 
+    // Mic se bola hua text yahan aata hai
     private val speechLauncher = registerForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == RESULT_OK) {
-            val data = result.data
-            val results = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-            val spokenText = results?.get(0) ?: ""
+            val results = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+            // firstOrNull() se khali result par bhi crash nahi hoga
+            val spokenText = results?.firstOrNull() ?: ""
             if (spokenText.isNotBlank()) {
                 handleCommand(spokenText)
             }
@@ -46,12 +49,21 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         setContentView(R.layout.activity_main)
 
         conversationText = findViewById(R.id.conversationText)
+        commandInput = findViewById(R.id.commandInput)
         tts = TextToSpeech(this, this)
 
         requestNeededPermissions()
 
         findViewById<Button>(R.id.micButton).setOnClickListener {
             startListening()
+        }
+
+        findViewById<Button>(R.id.sendButton).setOnClickListener {
+            val typedText = commandInput.text.toString().trim()
+            if (typedText.isNotEmpty()) {
+                commandInput.setText("")
+                handleCommand(typedText)
+            }
         }
 
         findViewById<Button>(R.id.settingsButton).setOnClickListener {
