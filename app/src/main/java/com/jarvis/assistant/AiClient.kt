@@ -33,7 +33,7 @@ object AiClient {
             callback.onError("Gemini API key set nahi hai. Settings mein jaake daalo.")
             return
         }
-        val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey"
+        val url = "https://generativelanguage.googleapis.com/v1beta/models/ggemini-flash-lates:generateContent?key=$apiKey"
 
         val body = JSONObject().apply {
             put("contents", JSONArray().put(
